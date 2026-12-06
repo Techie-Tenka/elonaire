@@ -19,7 +19,7 @@ rewrite = "/api/email"
 backend = "http://localhost:3019"
 
 [tools]
-tailwindcss = "4.1.13"
+tailwindcss = "4.3.2"
 
 [build]
 profile = "wasm-release"

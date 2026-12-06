@@ -30,18 +30,28 @@ pub fn About() -> impl IntoView {
                         <img src="https://techietenka.com/api/files/view/default/20230701_181652.jpg?width=600" alt="gallery-pic" class="rounded-[5px] w-[299px] h-[429px] object-cover"/>
                         <img src="https://techietenka.com/api/files/view/default/20240228_000643.jpg?width=600" alt="gallery-pic" class="rounded-[5px] w-[196px] h-[218px] absolute bottom-0 right-0 object-cover"/>
                     </div>
-                    <div class="max-w-[400px] flex flex-col gap-[20px] md:basis-1/2">
-                        <div class="flex flex-col gap-[20px]">
-                            <h1>"Hello, I am "<span class="text-primary">{move || site_owner_ctx.site_owner_info.get().full_name}</span></h1>
-                            <p>{move || site_owner_ctx.site_owner_info.get().bio}</p>
-                        </div>
+                    {
+                        move || {
+                            if let Some(site_owner_info) = site_owner_ctx.site_owner_info.get() {
+                                Some(view! {
+                                    <div class="max-w-[400px] flex flex-col gap-[20px] md:basis-1/2">
+                                        <div class="flex flex-col gap-[20px]">
+                                            <h1>"Hello, I am "<span class="text-primary">{site_owner_info.full_name.text(None)}</span></h1>
+                                            <p>{site_owner_info.bio.text(None)}</p>
+                                        </div>
 
-                        <div class="flex flex-col gap-[20px]">
-                            <p><strong class="text-primary">"Age: "</strong>{move || site_owner_ctx.site_owner_info.get().age.text(None)}</p>
-                            <p><strong class="text-primary">"Country of Residence: "</strong>Kenya</p>
-                            <p><strong class="text-primary">"Relocation: "</strong>Open to relocation</p>
-                        </div>
-                    </div>
+                                        <div class="flex flex-col gap-[20px]">
+                                            <p><strong class="text-primary">"Age: "</strong>{site_owner_info.age.text(None)}</p>
+                                            <p><strong class="text-primary">"Country of Residence: "</strong>Kenya</p>
+                                            <p><strong class="text-primary">"Relocation: "</strong>Open to relocation</p>
+                                        </div>
+                                    </div>
+                                })
+                            } else {
+                                None
+                            }
+                        }
+                    }
                 </div>
                 <div class="display-constraints">
                     <SectionTitle title="My Services" />

@@ -140,7 +140,7 @@ pub struct FetchSiteOwnerResponse {
 #[derive(Debug, Deserialize, Serialize, Clone)]
 pub struct FetchSingleUserVars {
     #[serde(rename = "userId")]
-    pub user_id: String, // this is the return type expected from the API on success
+    pub user_id: Option<String>, // this is the return type expected from the API on success
 }
 
 #[derive(Debug, Deserialize, Serialize, Clone, Default)]
