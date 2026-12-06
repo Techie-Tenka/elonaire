@@ -1,3 +1,4 @@
+use detaxine_ui::utils::formatters::PipeOption;
 use icondata::{
     BsInfoCircle, BsMoon, BsPower, BsRss, BsSearch, BsSun, CgMenuLeft,
     MdiCardAccountDetailsOutline, MdiCertificateOutline, MdiStore, MdiTabletDashboard,
@@ -193,65 +194,69 @@ pub fn Nav(
 
                     // Profile pic + popover — dashboard or blog, has profile pic
                     {move || {
-                        let profile_pic = user_profile.get().profile_picture;
+                        let profile_pic = user_profile.get().and_then(|profile| {
+                            profile.profile_picture
+                                .text(None)
+                                .map(|pic| format!("{pic}?width=300"))
+                        });
                         let is_authenticated = auth_ctx.is_authenticated().get();
                         // let is_authenticated = is_authenticated.get();
                         ((is_dashboard.get() || is_blog.get()) && is_authenticated).then(|| {
-                            profile_pic.map(|pic| view! {
-                                <Popover
-                                    showing=showing_user_popover
-                                    display_item={
-                                        let pic = pic.clone();
-                                        move || view! {
-                                            <img
-                                                src=format!("{}?width=300", pic)
-                                                class="size-[35px] object-cover rounded-full cursor-pointer"
-                                                alt="dp"
-                                            />
+                                view! {
+                                    <Popover
+                                        showing=showing_user_popover
+                                        display_item={
+                                            let pic = profile_pic.clone();
+                                            move || view! {
+                                                <img
+                                                    src=pic.text(None)
+                                                    class="size-[35px] object-cover rounded-full cursor-pointer"
+                                                    alt="dp"
+                                                />
+                                            }
                                         }
-                                    }
-                                >
-                                    <div class="flex flex-col gap-2 p-1">
-                                        <A
-                                            attr:class="py-2 px-4 hover:bg-primary hover:text-contrast-white cursor-pointer rounded-[5px] font-bold"
-                                            href="/dashboard/user/profile"
-                                        >
-                                            <span class="flex items-center justify-between gap-4">
-                                                <span>"Profile"</span>
-                                                <Icon icon=MdiCardAccountDetailsOutline />
-                                            </span>
-                                        </A>
-                                        <PermissionGuard
-                                            match_mode=PermissionMatch::Any
-                                            permissions=vec![
-                                                "read:stats".into(),
-                                                "write:portfolio".into(),
-                                                "write:blog_post".into(),
-                                                "write:media".into(),
-                                            ]
-                                        >
+                                    >
+                                        <div class="flex flex-col gap-2 p-1">
                                             <A
                                                 attr:class="py-2 px-4 hover:bg-primary hover:text-contrast-white cursor-pointer rounded-[5px] font-bold"
-                                                href="/dashboard"
+                                                href="/dashboard/user/profile"
                                             >
                                                 <span class="flex items-center justify-between gap-4">
-                                                    <span>"Dashboard"</span>
-                                                    <Icon icon=MdiTabletDashboard />
+                                                    <span>"Profile"</span>
+                                                    <Icon icon=MdiCardAccountDetailsOutline />
                                                 </span>
                                             </A>
-                                        </PermissionGuard>
-                                        <BasicButton
-                                            style_ext="text-danger px-4 hover:bg-danger hover:text-contrast-white"
-                                            onclick=handle_sign_out
-                                        >
-                                            <span class="flex items-center justify-between gap-4">
-                                                <span>"Logout"</span>
-                                                <Icon icon=BsPower />
-                                            </span>
-                                        </BasicButton>
-                                    </div>
-                                </Popover>
-                            })
+                                            <PermissionGuard
+                                                match_mode=PermissionMatch::Any
+                                                permissions=vec![
+                                                    "read:stats".into(),
+                                                    "write:portfolio".into(),
+                                                    "write:blog_post".into(),
+                                                    "write:media".into(),
+                                                ]
+                                            >
+                                                <A
+                                                    attr:class="py-2 px-4 hover:bg-primary hover:text-contrast-white cursor-pointer rounded-[5px] font-bold"
+                                                    href="/dashboard"
+                                                >
+                                                    <span class="flex items-center justify-between gap-4">
+                                                        <span>"Dashboard"</span>
+                                                        <Icon icon=MdiTabletDashboard />
+                                                    </span>
+                                                </A>
+                                            </PermissionGuard>
+                                            <BasicButton
+                                                style_ext="text-danger px-4 hover:bg-danger hover:text-contrast-white"
+                                                onclick=handle_sign_out
+                                            >
+                                                <span class="flex items-center justify-between gap-4">
+                                                    <span>"Logout"</span>
+                                                    <Icon icon=BsPower />
+                                                </span>
+                                            </BasicButton>
+                                        </div>
+                                    </Popover>
+                                }
                         })
                     }}
                 </div>

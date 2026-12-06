@@ -97,7 +97,6 @@ pub fn App() -> impl IntoView {
         // `UserContext::fetch_own_profile_by_id` via the context's own
         // user_id watcher (or the util, if you kept it).
         auth.authenticate_with_token();
-        user.fetch_own_profile();
     });
 
     view! {

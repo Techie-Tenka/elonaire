@@ -9,13 +9,46 @@ use crate::{
     utils::{errors::handle_graphql_errors, graphql_client::perform_query_without_vars},
 };
 
+const FETCH_SITE_OWNER_QUERY: &str = r#"
+    query FetchSiteOwnerInfo {
+        fetchSiteOwnerInfo {
+            data {
+                firstName
+                middleName
+                lastName
+                gender
+                dob
+                email
+                country
+                createdAt
+                updatedAt
+                profilePicture
+                bio
+                website
+                address
+                id
+                fullName
+                age
+                socials {
+                    name
+                    url
+                }
+            }
+            metadata {
+                newAccessToken
+                requestId
+            }
+        }
+    }
+"#;
+
 const ACL_SERVICE_API: Option<&str> = option_env!("ACL_SERVICE_API");
 
 #[derive(Clone, Debug, Copy)]
 pub struct SiteOwnerContext {
     ui: UiContext,
     auth: AuthContext,
-    pub site_owner_info: RwSignal<User>,
+    pub site_owner_info: RwSignal<Option<User>>,
     pub is_loading: RwSignal<bool>,
 }
 
@@ -24,7 +57,7 @@ impl SiteOwnerContext {
         Self {
             ui,
             auth,
-            site_owner_info: RwSignal::new(User::default()),
+            site_owner_info: RwSignal::new(None),
             is_loading: RwSignal::new(false),
         }
     }
@@ -38,39 +71,6 @@ impl SiteOwnerContext {
         loading.set(true);
 
         spawn_local(async move {
-            let fetch_site_owner_query = r#"
-                   query FetchSiteOwnerInfo {
-                        fetchSiteOwnerInfo {
-                            data {
-                                firstName
-                                middleName
-                                lastName
-                                gender
-                                dob
-                                email
-                                country
-                                createdAt
-                                updatedAt
-                                profilePicture
-                                bio
-                                website
-                                address
-                                id
-                                fullName
-                                age
-                                socials {
-                                    name
-                                    url
-                                }
-                            }
-                            metadata {
-                                newAccessToken
-                                requestId
-                            }
-                        }
-                   }
-               "#;
-
             let Some(acl_service_api) = ACL_SERVICE_API else {
                 loading.set(false);
                 return;
@@ -81,7 +81,7 @@ impl SiteOwnerContext {
             let response = perform_query_without_vars::<FetchSiteOwnerResponse>(
                 Some(&headers),
                 acl_service_api,
-                fetch_site_owner_query,
+                FETCH_SITE_OWNER_QUERY,
             )
             .await;
 
@@ -93,7 +93,7 @@ impl SiteOwnerContext {
                         .unwrap_or(&Default::default())
                         .get_data()
                         .to_owned();
-                    site_owner_sig.set(owned_data);
+                    site_owner_sig.set(Some(owned_data));
                 }
                 None => {
                     handle_graphql_errors(&response, &ui, None);
