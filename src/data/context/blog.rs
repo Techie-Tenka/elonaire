@@ -336,7 +336,9 @@ impl BlogContext {
                 for comment in comments.iter_mut() {
                     if let Some(author_id) = comment.author.clone() {
                         if !cache.contains_key(&author_id) {
-                            if let Some(u) = user.fetch_user_by_id_async(author_id.clone()).await {
+                            if let Some(u) =
+                                user.fetch_user_by_id_async(Some(author_id.clone())).await
+                            {
                                 cache.insert(author_id.clone(), u);
                             }
                         }
@@ -348,7 +350,7 @@ impl BlogContext {
             if let Some(author_id) = blog_post.author.clone() {
                 blog_post.full_author_details = match cache.get(&author_id) {
                     Some(u) => Some(u.clone()),
-                    None => user.fetch_user_by_id_async(author_id).await,
+                    None => user.fetch_user_by_id_async(Some(author_id)).await,
                 };
             }
 
@@ -492,7 +494,7 @@ impl BlogContext {
                 .get_data();
 
             if let Some(author_id) = new_comment.author.clone() {
-                if let Some(u) = user.fetch_user_by_id_async(author_id).await {
+                if let Some(u) = user.fetch_user_by_id_async(Some(author_id)).await {
                     new_comment.full_author_details = Some(u);
                 }
             }
@@ -825,7 +827,7 @@ impl BlogContext {
 
             for post in posts.iter_mut() {
                 if let Some(author_id) = post.author.clone() {
-                    post.full_author_details = user.fetch_user_by_id_async(author_id).await;
+                    post.full_author_details = user.fetch_user_by_id_async(Some(author_id)).await;
                 }
             }
 

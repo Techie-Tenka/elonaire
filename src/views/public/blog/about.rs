@@ -47,45 +47,47 @@ pub fn About() -> impl IntoView {
                             </div>
                             {
                                 move || {
-                                    let site_owner_info = site_owner_info().get();
-
-                                    view!{
-                                        // Avatar placeholder
-                                        <div class="w-full aspect-square bg-mid-gray rounded relative overflow-hidden mb-4">
-                                            <div class="absolute inset-0 flex items-end p-4 z-10">
-                                                <div>
-                                                    <p class="text-primary text-lg font-serif italic">{site_owner_info.full_name}</p>
+                                    if let Some(site_owner_info) = site_owner_info().get() {
+                                        Some(view!{
+                                            // Avatar placeholder
+                                            <div class="w-full aspect-square bg-mid-gray rounded relative overflow-hidden mb-4">
+                                                <div class="absolute inset-0 flex items-end p-4 z-10">
+                                                    <div>
+                                                        <p class="text-primary text-lg font-serif italic">{site_owner_info.full_name}</p>
+                                                    </div>
                                                 </div>
+                                                // Decorative grid overlay
+                                                <div
+                                                    class="absolute inset-0"
+                                                    style=format!(
+                                                        "background-image: repeating-linear-gradient(0deg, rgba(247,244,239,0.15) 0px, rgba(247,244,239,0.15) 1px, transparent 1px, transparent 40px), repeating-linear-gradient(90deg, rgba(247,244,239,0.15) 0px, rgba(247,244,239,0.15) 1px, transparent 1px, transparent 40px), url('{}?width=800'); background-size: cover; background-position: center;",
+                                                        site_owner_info.profile_picture.unwrap_or_default()
+                                                    )
+                                                ></div>
                                             </div>
-                                            // Decorative grid overlay
-                                            <div
-                                                class="absolute inset-0"
-                                                style=format!(
-                                                    "background-image: repeating-linear-gradient(0deg, rgba(247,244,239,0.15) 0px, rgba(247,244,239,0.15) 1px, transparent 1px, transparent 40px), repeating-linear-gradient(90deg, rgba(247,244,239,0.15) 0px, rgba(247,244,239,0.15) 1px, transparent 1px, transparent 40px), url('{}?width=800'); background-size: cover; background-position: center;",
-                                                    site_owner_info.profile_picture.unwrap_or_default()
-                                                )
-                                            ></div>
-                                        </div>
-                                        // Social links
-                                        <div class="flex gap-[15px]">
-                                        {
-                                                site_owner_info.socials.as_ref().map(|socials| {
-                                                    socials.iter().map(|social| {
-                                                        let (icon, url) = match social.name.to_lowercase().as_str() {
-                                                            "github" => (BsGithub, social.url.clone()),
-                                                            "linkedin" => (BsLinkedin, social.url.clone()),
-                                                            "x" | "twitter" => (BsTwitterX, social.url.clone()),
-                                                            _ => (MdiWeb, social.url.clone()),
-                                                        };
-                                                        view! {
-                                                            <A href=url target="_blank">
-                                                                <Icon width="1.5rem" height="1.5rem" icon=icon />
-                                                            </A>
-                                                        }
-                                                    }).collect::<Vec<_>>()
-                                                })
-                                            }
-                                        </div>
+                                            // Social links
+                                            <div class="flex gap-[15px]">
+                                            {
+                                                    site_owner_info.socials.as_ref().map(|socials| {
+                                                        socials.iter().map(|social| {
+                                                            let (icon, url) = match social.name.to_lowercase().as_str() {
+                                                                "github" => (BsGithub, social.url.clone()),
+                                                                "linkedin" => (BsLinkedin, social.url.clone()),
+                                                                "x" | "twitter" => (BsTwitterX, social.url.clone()),
+                                                                _ => (MdiWeb, social.url.clone()),
+                                                            };
+                                                            view! {
+                                                                <A href=url target="_blank">
+                                                                    <Icon width="1.5rem" height="1.5rem" icon=icon />
+                                                                </A>
+                                                            }
+                                                        }).collect::<Vec<_>>()
+                                                    })
+                                                }
+                                            </div>
+                                        })
+                                    } else {
+                                        None
                                     }
                                 }
                             }
