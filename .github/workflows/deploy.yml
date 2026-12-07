@@ -47,7 +47,7 @@ jobs:
           set -euo pipefail
 
           V=$(cargo metadata --no-deps --format-version 1 \
-            | jq -r '.packages[] | select(.name=="lib") | .version')
+            | jq -r '.packages[] | select(.name=="techie-tenka") | .version')
           if [[ -z "$V" ]]; then
             echo "Failed to determine version."
             exit 1
