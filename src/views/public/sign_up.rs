@@ -61,15 +61,23 @@ pub fn SignUp() -> impl IntoView {
             </div>
         </BasicModal>
 
-        <div class="flex flex-col items-center justify-center p-8 min-h-svh">
-            <h1 class="text-4xl font-bold my-4">"Create Account"</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="flex flex-col items-center justify-center p-8 min-h-svh">
+                <A href="/" attr:class="flex items-center h-[50px]">
+                    <img src="https://techietenka.com/api/files/view/default/Techie Tenka-01.png" class="h-full w-auto object-cover" alt="Logo" />
+                </A>
 
-            <SignUpForm on_success=handle_signup_success />
+                <h1 class="text-4xl font-bold my-4">"Create Account"</h1>
 
-            <div class="flex items-center justify-center mt-6 text-sm text-secondary w-full max-w-md">
-                <A href="/sign-in">"Already have an account? Sign in"</A>
+                <SignUpForm on_success=handle_signup_success />
+
+                <div class="flex items-center justify-center mt-6 text-sm text-secondary w-full max-w-md">
+                    <A href="/sign-in">"Already have an account? Sign in"</A>
+                </div>
             </div>
+            <div class="hidden md:block m-[10px] rounded-[10px] bg-[url('http://localhost:3001/view/default/galaxy-bg2.png')] bg-cover"></div>
         </div>
+
     }
     .into_any()
 }
