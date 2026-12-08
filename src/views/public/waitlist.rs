@@ -103,7 +103,7 @@ pub fn WaitList() -> impl IntoView {
 
                         // Email form
                         <ReactiveForm form_ref=subscription_form_ref on:submit=handle_subscribe_form_submit>
-                            <div class="flex flex-col sm:flex-row gap-3 max-w-md">
+                            <div class="flex flex-col sm:flex-row gap-3">
                                 <InputField field_type=InputFieldType::Email placeholder="Enter your email" icon=BsEnvelope required=true id_attr="email" name="email" />
                                 <BasicButton
                                     button_text="Join Waitlist"
