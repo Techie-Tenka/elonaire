@@ -140,9 +140,9 @@ pub fn SignInForm(
         </div>
 
         <div class="w-full max-w-md flex items-center my-6">
-            <hr class="flex-grow border-t border-mid-gray"/>
-            <span class="mx-4">"OR"</span>
-            <hr class="flex-grow border-t border-mid-gray"/>
+            <hr class="flex-grow border-t border-light-gray"/>
+            <span class="mx-4 text-light-gray">"OR"</span>
+            <hr class="flex-grow border-t border-light-gray"/>
         </div>
 
         <ReactiveForm form_ref=login_form_ref on:submit=handle_submit ext_styles="w-full max-w-md">

@@ -85,6 +85,12 @@ pub fn Nav(
         }
     });
 
+    Effect::new(move |_| {
+        if auth_ctx.is_authenticated().get() {
+            user_ctx.fetch_own_profile();
+        }
+    });
+
     view! {
         <>
         <div class="border-b-[1px] border-light-gray dark:border-mid-gray">
