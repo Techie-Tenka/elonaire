@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3](https://github.com/Techie-Tenka/elonaire/compare/v0.2.2...v0.2.3) - 2026-12-08
+
+### Fixed
+
+- use thumbnail for faster load ([#208](https://github.com/Techie-Tenka/elonaire/pull/208))
+
 ## [0.2.2](https://github.com/Techie-Tenka/elonaire/compare/v0.2.1...v0.2.2) - 2026-12-08
 
 ### Fixed
