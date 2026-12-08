@@ -21,7 +21,7 @@ spec:
         - name: registry-auth
       containers:
         - name: frontend
-          image: registry.techietenka.com/tt-frontend:v0.2.2
+          image: registry.techietenka.com/tt-frontend:v0.2.3
           securityContext:
             runAsUser: 0
           imagePullPolicy: Always
