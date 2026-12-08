@@ -41,7 +41,7 @@ pub fn SignIn() -> impl IntoView {
                     <A href="/sign-up">"Don't have an account? Sign up"</A>
                 </div>
             </div>
-            <div class="hidden md:block m-[10px] rounded-[10px] bg-[url('http://localhost:3001/view/default/galaxy-bg2.png')] bg-cover"></div>
+            <div class="hidden md:block m-[10px] rounded-[10px] bg-[url('https://techietenka.com/api/files/view/default/galaxy-bg2.png')] bg-cover"></div>
         </div>
 
     }
